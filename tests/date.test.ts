@@ -8,14 +8,36 @@ test('interprets Indian local time independently of host timezone', () => {
   );
 });
 test('supports configurable timezones and daylight saving offsets', () => {
+  // Use historical dates: future timezone rules can change between tzdb releases.
   assert.equal(
-    zonedDate('2027-07-14T11:30:00', 'America/Edmonton')?.toISOString(),
-    '2027-07-14T17:30:00.000Z',
+    zonedDate('2024-07-14T11:30:00', 'America/Edmonton')?.toISOString(),
+    '2024-07-14T17:30:00.000Z',
   );
   assert.equal(
-    zonedDate('2027-01-14T11:30:00', 'America/Edmonton')?.toISOString(),
-    '2027-01-14T18:30:00.000Z',
+    zonedDate('2024-01-14T11:30:00', 'America/Edmonton')?.toISOString(),
+    '2024-01-14T18:30:00.000Z',
   );
+});
+test('future wall times follow the runtime timezone database', () => {
+  const formatter = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'America/Edmonton',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+    hourCycle: 'h23',
+  });
+  for (const month of ['01', '07']) {
+    const date = zonedDate(`2027-${month}-14T11:30:00`, 'America/Edmonton');
+    assert.ok(date);
+    const parts = Object.fromEntries(formatter.formatToParts(date).map((p) => [p.type, p.value]));
+    assert.deepEqual(
+      ['year', 'month', 'day', 'hour', 'minute', 'second'].map((key) => parts[key]),
+      ['2027', month, '14', '11', '30', '00'],
+    );
+  }
 });
 test('preserves explicit ISO offsets', () => {
   assert.equal(
