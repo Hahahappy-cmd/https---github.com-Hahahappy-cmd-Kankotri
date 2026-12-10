@@ -1,0 +1,634 @@
+html,
+body {
+  overflow-anchor: none;
+}
+/* Confirmed four-day programme. Existing invitation and animation styles stay intact. */
+.site-header {
+  position: sticky;
+  top: 0;
+}
+.language-switch button {
+  min-width: 48px;
+  white-space: nowrap;
+}
+.ganesh {
+  filter: drop-shadow(0 0 11px #c5a05935);
+}
+.hero .couple-names {
+  font-size: clamp(2.8rem, 5vw, 4.7rem);
+}
+.hero .couple-names[lang='en'] {
+  font-size: clamp(3.5rem, 6vw, 5.5rem);
+}
+.hero-title {
+  font-size: clamp(1.8rem, 3vw, 2.7rem);
+  margin-bottom: 10px;
+}
+html[lang='en'] .hero-title {
+  font-size: clamp(1.8rem, 3vw, 2.7rem);
+}
+.closing-anticipation {
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin: -10px auto 25px;
+}
+.day-navigation {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  position: sticky;
+  top: 92px;
+  z-index: 15;
+  max-width: 850px;
+  padding: 10px;
+  background: var(--ivory);
+  border: 1px solid var(--line);
+  box-shadow: 0 6px 18px #4e3e3610;
+}
+.day-navigation a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 64px;
+  padding: 7px 5px;
+  border: 1px solid transparent;
+  text-align: center;
+}
+.day-navigation a span {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+.day-navigation strong {
+  font-weight: 500;
+  color: var(--maroon);
+  font-size: 0.95rem;
+}
+.day-navigation a:hover,
+.day-navigation a[aria-current] {
+  background: #641e2b08;
+  border-color: var(--line);
+}
+.day-navigation a[aria-current] span {
+  color: var(--maroon);
+}
+.schedule-timezone {
+  font-size: 0.82rem;
+  color: var(--muted);
+  text-align: center;
+  margin: 15px 20px 50px;
+}
+.timeline-group {
+  scroll-margin-top: 115px;
+}
+.timeline-group + .timeline-group {
+  margin-top: 85px;
+  padding-top: 65px;
+  border-top: 1px solid var(--line);
+}
+.timeline-day-heading {
+  text-align: center;
+  margin-bottom: 40px;
+}
+.timeline-day-heading h3 {
+  margin-block: 9px;
+  font-size: clamp(1.4rem, 2.5vw, 2rem);
+}
+.timeline-day-heading > p:not(.eyebrow) {
+  font-size: 0.94rem;
+  color: #74603d;
+}
+.timeline-day-heading > .lotus {
+  width: 40px;
+  height: 28px;
+  color: var(--gold);
+  margin: 24px auto 0;
+}
+.day-schedule {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+.ceremonies {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 30px;
+  align-items: stretch;
+}
+.ceremonies::before {
+  display: none;
+}
+.ceremonies.single-ceremony {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 720px;
+  width: 100%;
+  margin-inline: auto;
+}
+.ceremonies.wedding-group {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 820px;
+  width: 100%;
+  margin-inline: auto;
+}
+.ceremony {
+  padding: 0;
+  display: block;
+  border: 0;
+  background: transparent;
+  text-align: center;
+  min-width: 0;
+}
+.ceremony article {
+  position: relative;
+  height: 100%;
+  padding: 75px 38px 36px;
+  border: 1px solid var(--ceremony-accent, var(--gold));
+  border-radius: 180px 180px 3px 3px;
+  background:
+    radial-gradient(ellipse at 50% 12%, #ffffff80, transparent 65%),
+    var(--ceremony-paper, var(--ivory));
+  color: var(--ceremony-color);
+  isolation: isolate;
+}
+.ceremony-inner-border {
+  position: absolute;
+  inset: 9px;
+  border: 1px solid color-mix(in srgb, var(--ceremony-accent, var(--gold)), transparent 60%);
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: -1;
+}
+.ceremony-illustration {
+  padding-top: 0;
+  position: relative;
+}
+.ceremony .ceremony-art {
+  width: 132px;
+  height: 125px;
+  margin: 0 auto 22px;
+}
+.ceremony h3 {
+  font-size: 1.7rem;
+  margin: 4px 0 14px;
+}
+.ceremony .ceremony-description {
+  font-size: 0.94rem;
+  line-height: 2;
+  min-height: 0;
+  margin: 12px auto 24px;
+  max-width: 560px;
+  color: #6b5d4d;
+}
+.ceremony .ceremony-meta {
+  justify-content: center;
+  align-items: flex-start;
+  font-size: 0.9rem;
+  line-height: 1.9;
+  color: var(--ceremony-color);
+  margin: 14px 0;
+}
+.ceremony .ceremony-meta svg {
+  margin-top: 4px;
+  flex-shrink: 0;
+}
+.ceremony .programme-time {
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+}
+.ceremony-details {
+  position: relative;
+}
+.ceremony-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px 25px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+.ceremony-actions .text-button {
+  color: var(--ceremony-color);
+  font-size: 0.84rem;
+}
+.ceremony .auspicious-label {
+  position: relative;
+  top: auto;
+  left: auto;
+  right: auto;
+  width: fit-content;
+  margin: -35px auto 25px;
+  padding: 8px 18px;
+  background: transparent;
+  color: var(--gold);
+  border-bottom: 1px solid #c5a05977;
+  font-size: 0.8rem;
+}
+.ceremony.main-ceremony article {
+  padding-top: 80px;
+  background: radial-gradient(ellipse at 50% 0, #c5a05919, transparent 65%), var(--maroon);
+  border: 2px solid var(--gold);
+  color: var(--ivory);
+}
+.ceremony.main-ceremony .ceremony-art {
+  width: 170px;
+  height: 160px;
+  color: #ead09b;
+}
+.ceremony.main-ceremony h3 {
+  color: var(--ivory);
+  font-size: 2.4rem;
+}
+.ceremony.main-ceremony .ceremony-description {
+  color: #f2dfc8;
+}
+.ceremony.main-ceremony .ceremony-meta {
+  color: #f2dab0;
+}
+.ceremony.main-ceremony .text-button {
+  color: #f6dfb2;
+  border-color: #c5a05966;
+}
+.wedding-timing-note {
+  font-size: 0.84rem;
+  color: #ecd3b5;
+  max-width: 580px;
+  margin: 15px auto;
+}
+.ganesh-ceremony {
+  display: grid;
+  place-items: center;
+}
+.ganesh-ceremony .ganesh {
+  width: 100px;
+  height: 118px;
+  color: inherit;
+}
+.schedule-details {
+  border-block: 1px solid var(--line);
+  background: #fffaf04d;
+  padding: 4px 24px;
+}
+.schedule-detail + .schedule-detail {
+  border-top: 1px solid #c5a05933;
+}
+.schedule-detail article {
+  padding: 21px 0;
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) auto;
+  gap: 18px;
+  align-items: start;
+}
+.schedule-detail-icon {
+  color: #826735;
+  margin-top: 5px;
+}
+.schedule-detail h4 {
+  font-size: 1rem;
+  line-height: 1.9;
+}
+.schedule-detail-time {
+  font-size: 0.9rem;
+  color: #68583f;
+  margin-top: 2px;
+}
+.schedule-detail-content > p:not(.schedule-detail-time) {
+  font-size: 0.86rem;
+  color: var(--muted);
+  margin-top: 5px;
+}
+.schedule-detail .schedule-detail-venue {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+}
+.schedule-detail-venue svg {
+  margin-top: 5px;
+  flex-shrink: 0;
+}
+.schedule-detail-actions {
+  display: flex;
+  gap: 5px;
+  color: var(--maroon);
+}
+.schedule-detail .text-button {
+  font-size: 0.84rem;
+  text-align: left;
+  justify-content: flex-start;
+}
+.venue-address {
+  white-space: pre-line;
+}
+.venue-events > div > span {
+  line-height: 2;
+}
+.festive-decoration {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  border-radius: inherit;
+  z-index: -1;
+  color: var(--ceremony-accent, var(--gold));
+}
+.festive-lights {
+  position: absolute;
+  top: 16px;
+  left: 12%;
+  width: 76%;
+  height: 85px;
+  opacity: 0.6;
+}
+.festive-wedding .festive-lights,
+.festive-baraat .festive-lights {
+  opacity: 0.35;
+}
+.hanging-lantern {
+  animation: lantern-glow 5s ease-in-out infinite;
+}
+.floating-note {
+  position: absolute;
+  color: var(--ceremony-color);
+  opacity: 0.18;
+  font-family: Georgia, serif;
+  font-size: 32px;
+  animation: note-drift 6s ease-in-out infinite;
+}
+.note-one {
+  top: 29%;
+  left: 10%;
+}
+.note-two {
+  top: 44%;
+  right: 10%;
+  animation-delay: -3s;
+}
+.dancing-silhouettes {
+  position: absolute;
+  width: 70%;
+  height: 110px;
+  bottom: 10px;
+  left: 15%;
+  opacity: 0.55;
+}
+.festive-sangeet {
+  background: radial-gradient(ellipse at 50% 15%, #ebcaff60, transparent 65%);
+}
+.art-sangeet .tabla,
+.art-sangeet .dhol {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: instrument-sway 4s ease-in-out infinite;
+}
+.art-sangeet .dhol {
+  animation-delay: -2s;
+}
+.art-garba .dandiya-left,
+.art-garba .dandiya-right {
+  opacity: 0.85;
+}
+.festive-haldi {
+  background: radial-gradient(ellipse at 80% 15%, #ffda6790, transparent 65%);
+}
+.haldi-flowers {
+  position: absolute;
+  top: 32px;
+  left: 15%;
+  width: 70%;
+  display: flex;
+  justify-content: space-between;
+}
+.haldi-flowers .flower {
+  width: 20px;
+  height: 23px;
+  color: #d99029;
+}
+.haldi-flowers .flower:nth-child(2n) {
+  transform: translateY(15px);
+  color: #edbe49;
+}
+.haldi-petal {
+  position: absolute;
+  width: 9px;
+  height: 16px;
+  border-radius: 100% 0 100% 10%;
+  background: #d8a126;
+  left: 10%;
+  top: 20%;
+  opacity: 0.3;
+  animation: haldi-petal-drift 9s ease-in-out infinite;
+}
+.haldi-petal.petal-two {
+  left: 85%;
+  top: 45%;
+  background: white;
+  animation-delay: -4s;
+}
+.haldi-petal.petal-three {
+  left: 20%;
+  top: 75%;
+  animation-delay: -7s;
+}
+@keyframes lantern-glow {
+  50% {
+    opacity: 0.4;
+  }
+}
+@keyframes note-drift {
+  50% {
+    transform: translateY(-12px) rotate(8deg);
+    opacity: 0.3;
+  }
+}
+@keyframes instrument-sway {
+  50% {
+    transform: rotate(2deg);
+  }
+}
+@keyframes haldi-petal-drift {
+  50% {
+    transform: translate(8px, 24px) rotate(80deg);
+  }
+}
+@media (max-width: 767px) {
+  .hero .couple-names {
+    font-size: clamp(2.7rem, 12vw, 3.5rem);
+  }
+  .hero .couple-names[lang='en'] {
+    font-size: clamp(2.8rem, 12vw, 3.5rem);
+  }
+  .hero-title,
+  html[lang='en'] .hero-title {
+    font-size: 1.9rem;
+  }
+  .language-switch button {
+    font-size: 12px;
+    padding-inline: 6px;
+  }
+  .header-actions {
+    gap: 0;
+  }
+  .site-header {
+    gap: 8px;
+  }
+  .day-navigation {
+    top: 78px;
+    gap: 2px;
+    width: calc(100% - 24px);
+    padding: 6px;
+  }
+  .day-navigation a {
+    min-height: 62px;
+    padding: 6px 3px;
+    gap: 6px;
+  }
+  .day-navigation strong {
+    font-size: 0.74rem;
+  }
+  .day-navigation a span {
+    font-size: 0.7rem;
+  }
+  .schedule-timezone {
+    font-size: 0.76rem;
+    margin-bottom: 35px;
+  }
+  .timeline-group {
+    scroll-margin-top: 85px;
+  }
+  .timeline-group + .timeline-group {
+    margin-top: 55px;
+    padding-top: 45px;
+  }
+  .timeline-day-heading h3 {
+    font-size: 1.3rem;
+    line-height: 1.9;
+  }
+  .timeline-day-heading > p:not(.eyebrow) {
+    font-size: 0.84rem;
+  }
+  .ceremonies {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    padding-left: 0;
+    margin-left: 0;
+  }
+  .ceremony {
+    display: block;
+    padding: 0;
+  }
+  .ceremony article {
+    border-radius: 145px 145px 3px 3px;
+    padding: 65px 25px 30px;
+  }
+  .ceremony .ceremony-art {
+    width: 115px;
+    height: 110px;
+    display: block;
+    margin-bottom: 18px;
+  }
+  .ceremony-illustration {
+    display: block;
+  }
+  .ceremony h3 {
+    font-size: 1.55rem;
+  }
+  .ceremony .ceremony-description {
+    font-size: 0.87rem;
+  }
+  .ceremony .ceremony-meta {
+    font-size: 0.83rem;
+  }
+  .ceremony-actions {
+    gap: 6px 18px;
+  }
+  .ceremony-actions .text-button {
+    font-size: 0.8rem;
+  }
+  .ceremony.main-ceremony h3 {
+    font-size: 2rem;
+  }
+  .ceremony.main-ceremony .ceremony-art {
+    width: 145px;
+    height: 135px;
+  }
+  .ceremony .auspicious-label {
+    font-size: 0.75rem;
+    padding-inline: 12px;
+  }
+  .wedding-timing-note {
+    font-size: 0.78rem;
+  }
+  .schedule-details {
+    padding-inline: 14px;
+  }
+  .schedule-detail article {
+    grid-template-columns: 20px minmax(0, 1fr);
+    gap: 10px;
+    padding-block: 18px;
+  }
+  .schedule-detail h4 {
+    font-size: 0.9rem;
+  }
+  .schedule-detail-time {
+    font-size: 0.82rem;
+  }
+  .schedule-detail-content > p:not(.schedule-detail-time) {
+    font-size: 0.78rem;
+  }
+  .schedule-detail-actions {
+    grid-column: 2;
+    margin-top: -5px;
+  }
+  .schedule-detail .text-button {
+    font-size: 0.78rem;
+  }
+  .closing-anticipation {
+    font-size: 0.85rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hanging-lantern,
+  .floating-note,
+  .art-sangeet .tabla,
+  .art-sangeet .dhol,
+  .haldi-petal {
+    animation: none;
+  }
+}
+
+.ceremony.haldi,
+.ceremony.wedding {
+  background: transparent;
+  border: 0;
+}
+.venue-grid {
+  align-items: start;
+}
+.venue-events summary {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  list-style: none;
+  padding: 18px 0;
+  color: var(--maroon);
+  font-size: 0.9rem;
+}
+.venue-events summary::-webkit-details-marker {
+  display: none;
+}
+.venue-events[open] summary svg {
+  transform: rotate(180deg);
+}
+.venue-events > .venue-event-list {
+  padding: 0;
+}
+.venue-event-list > div {
+  padding: 15px 0;
+}
+.venue-event-list > div + div {
+  border-top: 1px solid var(--line);
+}
+.venue-visual + .venue-content .venue-address {
+  font-size: 0.88rem;
+}

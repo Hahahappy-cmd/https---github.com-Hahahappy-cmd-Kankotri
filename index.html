@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="gu" data-invitation-locked>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#641E2B" />
+    <style>
+      /* Cover the very first paint, before React and the local fonts load. */
+      :root {
+        --page-background: var(--maroon, #641e2b);
+      }
+      html,
+      body,
+      #root,
+      .invitation-app,
+      .invitation-content {
+        background-color: var(--page-background);
+      }
+      html[data-invitation-locked],
+      html[data-invitation-locked] body {
+        overflow: hidden;
+        overscroll-behavior: none;
+      }
+      html[data-invitation-locked] body {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        touch-action: pinch-zoom;
+      }
+    </style>
+    <title>જીલ &amp; ઋત્વિક · શુભ વિવાહ</title>
+    <meta name="description" content="Jeel &amp; Hritvik · A wedding invitation." />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="જીલ &amp; ઋત્વિક · શુભ વિવાહ" />
+    <meta property="og:description" content="Jeel &amp; Hritvik · A wedding invitation." />
+    <meta property="og:image" content="./images/social-preview.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href="./images/monogram.svg" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
