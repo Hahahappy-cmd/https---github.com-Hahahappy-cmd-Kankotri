@@ -209,12 +209,12 @@ export const weddingConfig: WeddingConfig = {
       enabled: true,
       category: 'ceremony',
       title: {
-        gu: 'મહેંદી રસમ',
-        en: 'Mehendi Ceremony',
+        gu: 'મહેંદી અને સંગીત સમારોહ',
+        en: 'Mehendi Sangeet Ceremony',
       },
       description: {
-        gu: 'મહેંદીના સુંદર રંગો, હાસ્ય અને આનંદથી ભરેલો યાદગાર પ્રસંગ.',
-        en: 'An afternoon filled with beautiful henna designs, laughter, love and joyful celebrations.',
+        gu: 'મહેંદીના સુંદર રંગો, સંગીત, નૃત્ય અને પરિવારજનો સાથે આનંદમય ઉજવણી.',
+        en: 'An afternoon of henna, music, dance and laughter with family and friends.',
       },
       dateTime: '2027-01-21T13:00:00',
       timezone: 'Asia/Kolkata',
@@ -225,34 +225,6 @@ export const weddingConfig: WeddingConfig = {
         paper: '#edf3e8',
         accent: '#b69b55',
       },
-    },
-    {
-      id: 'sangeet',
-      enabled: true,
-      category: 'ceremony',
-      title: {
-        gu: 'સંગીત કાર્યક્રમ',
-        en: 'Sangeet',
-      },
-      description: {
-        gu: 'સંગીતના તાલે, નૃત્ય અને પરિવારજનોના આનંદ સાથે લગ્નોત્સવની યાદગાર ઉજવણી.',
-        en: 'Celebrate love through music, dance, laughter and unforgettable performances by family and friends.',
-      },
-      dateTime: '2027-01-21T13:00:00',
-      timezone: 'Asia/Kolkata',
-      venueId: 'vinayak-park',
-      kind: 'sangeet',
-      theme: {
-        ink: '#4c2867',
-        paper: '#eee5f3',
-        accent: '#b39450',
-      },
-      timingType: 'programme',
-      timingLabel: {
-        gu: 'બપોરે ૧:૦૦ કલાકથી મહેંદી અને સંગીત કાર્યક્રમ.',
-        en: 'Part of the Mehendi & Sangeet programme beginning at 1:00 PM.',
-      },
-      relatedCeremonyId: 'mehendi',
     },
     {
       id: 'refreshments-21',
@@ -446,9 +418,9 @@ export const weddingConfig: WeddingConfig = {
       venueId: 'vishranti-gruh',
       kind: 'garba',
       theme: {
-        ink: '#870b51',
-        paper: '#f8e4ef',
-        accent: '#b48d43',
+        ink: '#FFF7E6',
+        paper: '#080E24',
+        accent: '#D4AF67',
       },
     },
     {
@@ -514,9 +486,9 @@ export const weddingConfig: WeddingConfig = {
       venueId: 'vishranti-gruh',
       kind: 'haldi',
       theme: {
-        ink: '#855918',
-        paper: '#fff0b9',
-        accent: '#cb7b25',
+        ink: '#FFF7E6',
+        paper: '#43205E',
+        accent: '#C5A059',
       },
     },
     {

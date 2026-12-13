@@ -7,7 +7,31 @@ export function CeremonyIllustration({ kind }: { kind: string }) {
         <Ganesh />
       </div>
     );
-  if (['wedding', 'mandap', 'haldi', 'mehendi'].includes(kind))
+  if (kind === 'mehendi')
+    return (
+      <div className="ceremony-art mehendi-sangeet-art" aria-hidden="true">
+        <div className="mehendi-botanical">
+          <CeremonyArt kind="mehendi" />
+        </div>
+        <svg className="henna-rosette" viewBox="0 0 70 70" fill="none">
+          <g stroke="currentColor" strokeWidth="1.2">
+            <circle cx="35" cy="35" r="9" />
+            <circle cx="35" cy="35" r="24" strokeDasharray="1 5" strokeLinecap="round" />
+            {Array.from({ length: 8 }, (_, i) => (
+              <path
+                key={i}
+                d="M35 26c-10-6-7-15 0-19 7 4 10 13 0 19Z"
+                transform={`rotate(${i * 45} 35 35)`}
+              />
+            ))}
+          </g>
+        </svg>
+        <div className="sangeet-instruments">
+          <CeremonyIllustration kind="sangeet" />
+        </div>
+      </div>
+    );
+  if (['wedding', 'mandap', 'haldi'].includes(kind))
     return <CeremonyArt kind={kind === 'mandap' ? 'wedding' : kind} />;
   return (
     <svg

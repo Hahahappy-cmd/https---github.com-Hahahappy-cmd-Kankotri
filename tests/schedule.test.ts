@@ -5,12 +5,11 @@ import { zonedDate, formatDate } from '../src/utils/date.ts';
 import { groupWeddingSchedule, formatCeremonyTime } from '../src/utils/schedule.ts';
 import { createCalendarEvent } from '../src/utils/calendar.ts';
 
-test('all twenty-three schedule entries match the family’s confirmed dates and times', () => {
+test('all twenty-two schedule entries match the family’s confirmed dates and times', () => {
   const expected = [
     ['lagna-lekhan', '21', '08:00'],
     ['lunch-21', '21', '11:00'],
     ['mehendi', '21', '13:00'],
-    ['sangeet', '21', '13:00'],
     ['refreshments-21', '21', '16:00'],
     ['dinner-21', '21', '19:00'],
     ['ganesh-sthapana', '22', '07:00'],
@@ -48,7 +47,7 @@ test('all twenty-three schedule entries match the family’s confirmed dates and
   );
   assert.deepEqual(
     groups.map((group) => group.events.length),
-    [6, 7, 4, 6],
+    [5, 7, 4, 6],
   );
   assert.deepEqual(
     groups.flatMap((group) => group.events.map((event) => event.id)),
@@ -69,15 +68,24 @@ test('wedding targets 4 PM IST and 23 January is Saturday in both languages', ()
     /શનિવાર/,
   );
 });
-test('Sangeet shares the programme start with Mehendi, and Garba remains separate', () => {
+test('Mehendi and Sangeet share one ceremony and calendar event, while Garba remains separate', () => {
   const mehendi = config.ceremonies.find((e) => e.id === 'mehendi')!;
-  const sangeet = config.ceremonies.find((e) => e.id === 'sangeet')!;
   const garba = config.ceremonies.find((e) => e.id === 'raas-garba')!;
-  assert.equal(sangeet.dateTime, mehendi.dateTime);
-  assert.equal(sangeet.relatedCeremonyId, mehendi.id);
-  assert.equal(sangeet.timingType, 'programme');
-  assert.match(formatCeremonyTime(sangeet, config, 'en')!, /programme beginning at 1:00 PM/);
-  assert.notEqual(garba.dateTime, sangeet.dateTime);
+  assert.equal(config.ceremonies.filter((e) => e.kind === 'mehendi').length, 1);
+  assert.ok(
+    config.ceremonies.every((e) => e.id !== 'sangeet' && e.relatedCeremonyId !== 'sangeet'),
+  );
+  assert.deepEqual(mehendi.title, { gu: 'મહેંદી અને સંગીત સમારોહ', en: 'Mehendi Sangeet Ceremony' });
+  assert.equal(formatCeremonyTime(mehendi, config, 'en'), '1:00 PM');
+  assert.equal(formatCeremonyTime(mehendi, config, 'gu'), 'બપોરે ૧:૦૦ કલાકે');
+  assert.deepEqual(mehendi.theme, { ink: '#24543d', paper: '#edf3e8', accent: '#b69b55' });
+  for (const language of ['gu', 'en'] as const) {
+    const ics = createCalendarEvent(mehendi, config, language)!.replace(/\r\n /g, '');
+    assert.equal(ics.match(/BEGIN:VEVENT/g)?.length, 1);
+    assert.ok(ics.includes(`SUMMARY:${mehendi.title[language]}`));
+    assert.match(ics, /DTSTART:20270121T073000Z/);
+  }
+  assert.notEqual(garba.dateTime, mehendi.dateTime);
   assert.equal(garba.kind, 'garba');
 });
 test('four shared venues, no unconfirmed ritual locations or invented optional details', () => {
@@ -101,7 +109,7 @@ test('four shared venues, no unconfirmed ritual locations or invented optional d
   assert.equal(config.contacts.length, 0);
   assert.equal(config.rsvp.enabled, false);
 });
-test('calendars preserve programme and bus details without inventing end times', () => {
+test('calendars preserve merged ceremony and bus details without inventing end times', () => {
   const unfolded = (id: string) =>
     createCalendarEvent(
       config.ceremonies.find((e) => e.id === id)!,
@@ -112,7 +120,7 @@ test('calendars preserve programme and bus details without inventing end times',
   assert.match(wedding, /DTSTART:20270124T103000Z/);
   assert.match(wedding, /invitation & Baraat arrival/);
   assert.doesNotMatch(wedding, /DTEND|Hasta Melap|Pheras/);
-  assert.match(unfolded('sangeet'), /programme beginning at 1:00 PM/);
+  assert.match(unfolded('mehendi'), /SUMMARY:Mehendi Sangeet Ceremony/);
   assert.match(unfolded('bus-to-garba'), /bus will depart from Vinayak Park Society/);
   assert.doesNotMatch(unfolded('ganesh-sthapana'), /LOCATION:/);
   assert.match(unfolded('mandap-muhurat'), /DTSTART:20270122T013000Z/);

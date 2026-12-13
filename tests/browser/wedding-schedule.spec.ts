@@ -102,7 +102,7 @@ for (const width of [320, 390, 768, 1440])
     });
   }
 
-test('the real invitation shows four ordered days, twenty-three entries and confirmed ceremony times', async ({
+test('the real invitation shows four ordered days, twenty-two entries and confirmed ceremony times', async ({
   page,
 }) => {
   await page.goto('/');
@@ -117,11 +117,11 @@ test('the real invitation shows four ordered days, twenty-three entries and conf
     '4:00 PM onwards',
   );
   await expect(page.locator('.timeline-group')).toHaveCount(4);
-  await expect(page.locator('[data-event-id]')).toHaveCount(23);
+  await expect(page.locator('[data-event-id]')).toHaveCount(22);
   await expect(page.locator('#day-3 h3').first()).toHaveText('Saturday, 23 January 2027');
-  await expect(page.locator('[data-event-id="sangeet"] .programme-time')).toContainText(
-    'programme beginning at 1:00 PM',
-  );
+  await expect(page.locator('[data-event-id="sangeet"]')).toHaveCount(0);
+  await expect(page.locator('[data-event-id="mehendi"] h3')).toHaveText('Mehendi Sangeet Ceremony');
+  await expect(page.locator('[data-event-id="mehendi"] .ceremony-time')).toHaveText('1:00 PM');
   await expect(page.locator('[data-event-id="raas-garba"]')).toContainText('8:00 PM');
   await expect(page.locator('[data-event-id="bus-to-garba"]')).toContainText(
     '6:00 PM for Becharaji',

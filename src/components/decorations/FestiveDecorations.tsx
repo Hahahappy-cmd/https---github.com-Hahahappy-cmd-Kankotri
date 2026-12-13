@@ -1,9 +1,11 @@
-import { Flower } from './Ornaments';
+import { Flower, Lotus } from './Ornaments';
+import { GarbaNightSky } from './GarbaNightSky';
 
 export function FestiveDecorations({ kind }: { kind: string }) {
-  if (!['sangeet', 'garba', 'haldi', 'wedding', 'baraat'].includes(kind)) return null;
+  if (!['mehendi', 'sangeet', 'garba', 'haldi', 'wedding', 'baraat'].includes(kind)) return null;
   return (
     <div className={`festive-decoration festive-${kind}`} aria-hidden="true">
+      {kind === 'garba' && <GarbaNightSky />}
       <svg className="festive-lights" viewBox="0 0 500 90" preserveAspectRatio="none" fill="none">
         <path d="M0 4Q125 75 250 4Q375 75 500 4" stroke="currentColor" />
         {[35, 90, 155, 215, 285, 345, 410, 465].map((x, i) => (
@@ -18,7 +20,13 @@ export function FestiveDecorations({ kind }: { kind: string }) {
           </g>
         ))}
       </svg>
-      {(kind === 'sangeet' || kind === 'garba') && (
+      {kind === 'mehendi' && (
+        <div className="mehendi-florals">
+          <Lotus />
+          <Lotus />
+        </div>
+      )}
+      {(kind === 'mehendi' || kind === 'sangeet' || kind === 'garba') && (
         <>
           <span className="floating-note note-one">♪</span>
           <span className="floating-note note-two">♫</span>

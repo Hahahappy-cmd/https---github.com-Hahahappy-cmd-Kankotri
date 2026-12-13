@@ -22,4 +22,5 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
 );
 
 import './styles/wedding-updates.css';
+import './styles/celebration-themes.css';
 import './styles/browser-background.css';

@@ -60,7 +60,7 @@ try {
   assert.equal(await page.locator('html').getAttribute('lang'), 'gu');
   assert.match(await page.locator('.hero .couple-names').innerText(), /જીલ/);
   assert.match(await page.locator('.hero .couple-names').innerText(), /ઋત્વિક/);
-  assert.equal(await page.locator('[data-event-id]').count(), 23);
+  assert.equal(await page.locator('[data-event-id]').count(), 22);
   assert.equal(await page.locator('.venue-card').count(), 4);
   assert.match(await page.locator('#day-3-title').innerText(), /શનિવાર/);
   assert.equal(
@@ -78,7 +78,8 @@ try {
   await mkdir('.qa/screenshots', { recursive: true });
   for (const id of [
     'ganesh-sthapana',
-    'sangeet',
+    'mehendi',
+    'raas-garba',
     'haldi',
     'wedding',
     'hasta-melap',
