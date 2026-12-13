@@ -39,7 +39,7 @@ export interface Ceremony {
   timingLabel?: Localized;
   relatedCeremonyId?: string;
   transportation?: { departure: Localized; destinationVenueId: string; message: Localized };
-  theme?: { ink: string; paper: string; accent: string };
+  theme?: { ink: string; paper: string; accent: string; edge?: string; glow?: string };
   main?: boolean;
   dressCode?: Localized;
   illustration?: string;
@@ -182,9 +182,11 @@ export const weddingConfig: WeddingConfig = {
       venueId: 'vinayak-park',
       kind: 'lagna-lekhan',
       theme: {
-        ink: '#785922',
-        paper: '#fff7e6',
-        accent: '#b99145',
+        ink: '#FFF7E6',
+        paper: '#785922',
+        accent: '#E4C386',
+        edge: '#59401F',
+        glow: '#896631',
       },
     },
     {
@@ -221,9 +223,11 @@ export const weddingConfig: WeddingConfig = {
       venueId: 'vinayak-park',
       kind: 'mehendi',
       theme: {
-        ink: '#24543d',
-        paper: '#edf3e8',
-        accent: '#b69b55',
+        ink: '#FFF7E6',
+        paper: '#24543D',
+        accent: '#DFC792',
+        edge: '#183D2D',
+        glow: '#356B50',
       },
     },
     {
@@ -277,9 +281,11 @@ export const weddingConfig: WeddingConfig = {
       venueId: null,
       kind: 'ganesh',
       theme: {
-        ink: '#934819',
-        paper: '#fff0d6',
-        accent: '#bc8a3b',
+        ink: '#FFF7E6',
+        paper: '#934819',
+        accent: '#E9C588',
+        edge: '#6F331C',
+        glow: '#99572F',
       },
     },
     {
@@ -299,9 +305,11 @@ export const weddingConfig: WeddingConfig = {
       venueId: null,
       kind: 'mandap',
       theme: {
-        ink: '#641e2b',
-        paper: '#fff8ea',
-        accent: '#b79755',
+        ink: '#FFF7E6',
+        paper: '#641E2B',
+        accent: '#E1C392',
+        edge: '#491C29',
+        glow: '#8B4051',
       },
       endDateTime: '2027-01-22T09:00:00',
       timingType: 'range',
@@ -327,9 +335,11 @@ export const weddingConfig: WeddingConfig = {
       venueId: 'prajapati-wadi',
       kind: 'mameru',
       theme: {
-        ink: '#79263b',
-        paper: '#f6e3df',
-        accent: '#b29158',
+        ink: '#FFF7E6',
+        paper: '#8B485E',
+        accent: '#E5C59B',
+        edge: '#663449',
+        glow: '#96546A',
       },
     },
     {
@@ -349,9 +359,11 @@ export const weddingConfig: WeddingConfig = {
       venueId: 'vinayak-park',
       kind: 'graha-shanti',
       theme: {
-        ink: '#83602d',
-        paper: '#faf1db',
-        accent: '#bd9a50',
+        ink: '#FFF7E6',
+        paper: '#74572A',
+        accent: '#E6CA8F',
+        edge: '#5E4723',
+        glow: '#806534',
       },
     },
     {
@@ -542,9 +554,11 @@ export const weddingConfig: WeddingConfig = {
       venueId: 'crystal-green',
       kind: 'baraat',
       theme: {
-        ink: '#9b411b',
-        paper: '#fbe9d7',
-        accent: '#b38b3b',
+        ink: '#FFF7E6',
+        paper: '#9B411B',
+        accent: '#E6BF87',
+        edge: '#71361F',
+        glow: '#9E552F',
       },
     },
     {
@@ -564,9 +578,11 @@ export const weddingConfig: WeddingConfig = {
       venueId: 'crystal-green',
       kind: 'wedding',
       theme: {
-        ink: '#641e2b',
-        paper: '#fff6e6',
-        accent: '#c5a059',
+        ink: '#FFF7E6',
+        paper: '#641E2B',
+        accent: '#E4C28D',
+        edge: '#501E2B',
+        glow: '#954858',
       },
       timingType: 'invitation',
       timingLabel: {
@@ -589,9 +605,11 @@ export const weddingConfig: WeddingConfig = {
       venueId: 'crystal-green',
       kind: 'wedding',
       theme: {
-        ink: '#641e2b',
-        paper: '#fff6e6',
-        accent: '#c5a059',
+        ink: '#FFF7E6',
+        paper: '#641E2B',
+        accent: '#E8CC96',
+        edge: '#481A26',
+        glow: '#813246',
       },
       main: true,
       timingType: 'exact',
@@ -624,9 +642,11 @@ export const weddingConfig: WeddingConfig = {
       venueId: 'crystal-green',
       kind: 'wedding',
       theme: {
-        ink: '#641e2b',
-        paper: '#fff6e6',
-        accent: '#c5a059',
+        ink: '#FFF7E6',
+        paper: '#6C2B3A',
+        accent: '#DFC39B',
+        edge: '#4F2130',
+        glow: '#8E4655',
       },
     },
   ],

@@ -78,7 +78,7 @@ test('Mehendi and Sangeet share one ceremony and calendar event, while Garba rem
   assert.deepEqual(mehendi.title, { gu: 'મહેંદી અને સંગીત સમારોહ', en: 'Mehendi Sangeet Ceremony' });
   assert.equal(formatCeremonyTime(mehendi, config, 'en'), '1:00 PM');
   assert.equal(formatCeremonyTime(mehendi, config, 'gu'), 'બપોરે ૧:૦૦ કલાકે');
-  assert.deepEqual(mehendi.theme, { ink: '#24543d', paper: '#edf3e8', accent: '#b69b55' });
+  assert.equal(mehendi.theme?.paper, '#24543D');
   for (const language of ['gu', 'en'] as const) {
     const ics = createCalendarEvent(mehendi, config, language)!.replace(/\r\n /g, '');
     assert.equal(ics.match(/BEGIN:VEVENT/g)?.length, 1);

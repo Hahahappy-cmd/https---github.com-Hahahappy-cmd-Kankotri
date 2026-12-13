@@ -1,4 +1,4 @@
-/* The merged ceremony keeps the original Mehendi paper, gradient and palette. */
+/* The merged ceremony retains its existing composition and sizing. */
 .mehendi-sangeet-art {
   position: relative;
 }
@@ -138,4 +138,40 @@
   .garba-night-sky .garba-star {
     animation: none;
   }
+}
+
+/* Colour depth for the remaining Celebrations cards only. Haldi and Garba
+   keep their own backgrounds, accents, decorations and animation rules. */
+#celebrations .ceremony:not(.haldi):not(.garba) > article {
+  background:
+    radial-gradient(ellipse at 50% 8%, #c5a05914, transparent 48%),
+    radial-gradient(
+      ellipse at 50% 38%,
+      var(--ceremony-glow, var(--ceremony-paper)),
+      transparent 78%
+    ),
+    radial-gradient(
+      ellipse at 50% 42%,
+      transparent 38%,
+      color-mix(in srgb, var(--ceremony-edge, var(--ceremony-paper)), transparent 30%)
+    ),
+    linear-gradient(145deg, var(--ceremony-paper), var(--ceremony-edge, var(--ceremony-paper)));
+  background-color: var(--ceremony-paper);
+  color: var(--ceremony-color);
+}
+#celebrations
+  .ceremony:not(.haldi):not(.garba)
+  :is(h3, .ceremony-description, .ceremony-meta, .text-button) {
+  color: var(--ceremony-color);
+}
+#celebrations
+  .ceremony:not(.haldi):not(.garba)
+  :is(.ceremony-art, .ceremony-meta svg, .text-button svg, .auspicious-label) {
+  color: var(--ceremony-accent);
+}
+#celebrations .ceremony:not(.haldi):not(.garba) .text-button {
+  border-color: color-mix(in srgb, var(--ceremony-accent), transparent 55%);
+}
+#celebrations .ceremony:not(.haldi):not(.garba) .auspicious-label {
+  border-color: color-mix(in srgb, var(--ceremony-accent), transparent 50%);
 }

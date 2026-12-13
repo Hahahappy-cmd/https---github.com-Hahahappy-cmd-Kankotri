@@ -34,8 +34,8 @@ for (const width of [320, 390, 768, 1440])
       );
       await expect(page.locator('[data-event-id="sangeet"]')).toHaveCount(0);
       await expect(page.locator('[data-event-id]')).toHaveCount(22);
-      await expect(mehendi).toHaveCSS('background-color', 'rgb(237, 243, 232)');
-      await expect(mehendi).toHaveCSS('color', 'rgb(36, 84, 61)');
+      await expect(mehendi).toHaveCSS('background-color', 'rgb(36, 84, 61)');
+      await expect(mehendi).toHaveCSS('color', 'rgb(255, 247, 230)');
       await expect(mehendi.locator('.henna-rosette')).toHaveCount(1);
       await expect(mehendi.locator('.art-sangeet')).toHaveCount(1);
       await expect(mehendi.locator('.mehendi-florals .lotus')).toHaveCount(2);

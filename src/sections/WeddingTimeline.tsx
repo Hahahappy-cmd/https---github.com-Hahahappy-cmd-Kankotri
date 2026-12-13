@@ -33,6 +33,8 @@ function CeremonyEntry({ event, index }: { event: Ceremony; index: number }) {
         '--ceremony-color': event.theme.ink,
         '--ceremony-paper': event.theme.paper,
         '--ceremony-accent': event.theme.accent,
+        '--ceremony-edge': event.theme.edge,
+        '--ceremony-glow': event.theme.glow,
       } as CSSProperties)
     : undefined;
   const secondary = event.category !== 'ceremony';
