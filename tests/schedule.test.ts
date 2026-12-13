@@ -5,7 +5,7 @@ import { zonedDate, formatDate } from '../src/utils/date.ts';
 import { groupWeddingSchedule, formatCeremonyTime } from '../src/utils/schedule.ts';
 import { createCalendarEvent } from '../src/utils/calendar.ts';
 
-test('all twenty schedule entries match the family’s confirmed dates and times', () => {
+test('all twenty-three schedule entries match the family’s confirmed dates and times', () => {
   const expected = [
     ['lagna-lekhan', '21', '08:00'],
     ['lunch-21', '21', '11:00'],
@@ -15,7 +15,7 @@ test('all twenty schedule entries match the family’s confirmed dates and times
     ['dinner-21', '21', '19:00'],
     ['ganesh-sthapana', '22', '07:00'],
     ['mandap-muhurat', '22', '07:00'],
-    ['mameru', '22', '08:00'],
+    ['mameru', '22', '09:00'],
     ['graha-shanti', '22', '13:00'],
     ['bus-to-garba', '22', '18:00'],
     ['dinner-22', '22', '19:00'],
@@ -27,6 +27,9 @@ test('all twenty schedule entries match the family’s confirmed dates and times
     ['lunch-24', '24', '11:00'],
     ['baraat', '24', '16:00'],
     ['wedding', '24', '16:00'],
+    ['hasta-melap', '24', '19:00'],
+    ['dinner-24', '24', '19:00'],
+    ['kanya-vidai', '24', '22:00'],
   ];
   assert.equal(config.ceremonies.length, expected.length);
   for (const [id, day, time] of expected) {
@@ -45,7 +48,11 @@ test('all twenty schedule entries match the family’s confirmed dates and times
   );
   assert.deepEqual(
     groups.map((group) => group.events.length),
-    [6, 7, 4, 3],
+    [6, 7, 4, 6],
+  );
+  assert.deepEqual(
+    groups.flatMap((group) => group.events.map((event) => event.id)),
+    expected.map(([id]) => id),
   );
 });
 test('wedding targets 4 PM IST and 23 January is Saturday in both languages', () => {
@@ -82,7 +89,8 @@ test('four shared venues, no unconfirmed ritual locations or invented optional d
   assert.equal(venueFor('graha-shanti'), 'vinayak-park');
   for (const id of ['haldi', 'dinner-23', 'raas-garba'])
     assert.equal(venueFor(id), 'vishranti-gruh');
-  for (const id of ['wedding', 'baraat']) assert.equal(venueFor(id), 'crystal-green');
+  for (const id of ['wedding', 'baraat', 'hasta-melap', 'dinner-24', 'kanya-vidai'])
+    assert.equal(venueFor(id), 'crystal-green');
   for (const venue of config.venues) {
     const maps = new URL(venue.mapsUrl!);
     assert.equal(maps.searchParams.get('api'), '1');
@@ -93,7 +101,7 @@ test('four shared venues, no unconfirmed ritual locations or invented optional d
   assert.equal(config.contacts.length, 0);
   assert.equal(config.rsvp.enabled, false);
 });
-test('calendars preserve programme and bus details without inventing end times or muhurat', () => {
+test('calendars preserve programme and bus details without inventing end times', () => {
   const unfolded = (id: string) =>
     createCalendarEvent(
       config.ceremonies.find((e) => e.id === id)!,
@@ -107,5 +115,44 @@ test('calendars preserve programme and bus details without inventing end times o
   assert.match(unfolded('sangeet'), /programme beginning at 1:00 PM/);
   assert.match(unfolded('bus-to-garba'), /bus will depart from Vinayak Park Society/);
   assert.doesNotMatch(unfolded('ganesh-sthapana'), /LOCATION:/);
-  assert.match(unfolded('mandap-muhurat'), /DTEND:20270122T023000Z/);
+  assert.match(unfolded('mandap-muhurat'), /DTSTART:20270122T013000Z/);
+  assert.match(unfolded('mandap-muhurat'), /DTEND:20270122T033000Z/);
+  assert.match(unfolded('mameru'), /DTSTART:20270122T033000Z/);
+  for (const id of ['hasta-melap', 'dinner-24'])
+    assert.match(unfolded(id), /DTSTART:20270124T133000Z/);
+  assert.match(unfolded('kanya-vidai'), /DTSTART:20270124T163000Z/);
+  for (const id of ['hasta-melap', 'dinner-24', 'kanya-vidai'])
+    assert.doesNotMatch(unfolded(id), /DTEND:/);
+});
+
+test('updated ceremony labels and exact times match in both languages, with Hasta Melap highlighted', () => {
+  const expected = [
+    [
+      'mandap-muhurat',
+      'મંડપ મુહૂર્ત',
+      'Mandap Muhurat',
+      'સવારે ૭:૦૦ થી ૯:૦૦ કલાકે',
+      '7:00 AM to 9:00 AM',
+    ],
+    ['mameru', 'મામેરું', 'Mameru', 'સવારે ૯:૦૦ કલાકે', '9:00 AM'],
+    ['hasta-melap', 'હસ્ત મેળાપ', 'Hasta Melap (Wedding Ceremony)', 'સાંજે ૭:૦૦ કલાકે', '7:00 PM'],
+    ['dinner-24', 'ભોજન', 'Dinner', 'સાંજે ૭:૦૦ કલાકે', '7:00 PM'],
+    ['kanya-vidai', 'કન્યા વિદાય', "Kanya Vidai (Bride's Farewell)", 'રાત્રે ૧૦:૦૦ કલાકે', '10:00 PM'],
+  ];
+  for (const [id, guTitle, enTitle, guTime, enTime] of expected) {
+    const event = config.ceremonies.find((event) => event.id === id)!;
+    assert.equal(event.title.gu, guTitle);
+    assert.equal(event.title.en, enTitle);
+    assert.equal(formatCeremonyTime(event, config, 'gu'), guTime);
+    assert.equal(formatCeremonyTime(event, config, 'en'), enTime);
+    assert.equal(event.timezone, 'Asia/Kolkata');
+    for (const language of ['gu', 'en'] as const) {
+      const ics = createCalendarEvent(event, config, language)!.replace(/\r\n /g, '');
+      assert.ok(ics.includes(`SUMMARY:${event.title[language]}`), `${id} ${language}`);
+    }
+  }
+  assert.deepEqual(
+    config.ceremonies.filter((event) => event.enabled && event.main).map((event) => event.id),
+    ['hasta-melap'],
+  );
 });

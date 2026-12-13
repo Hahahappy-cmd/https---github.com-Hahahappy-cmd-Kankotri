@@ -129,7 +129,6 @@ function CeremonyEntry({ event, index }: { event: Ceremony; index: number }) {
             <Clock3 size={16} />
             <span>{timing || t.timeSoon}</span>
           </p>
-          {event.main && <p className="wedding-timing-note">{t.weddingTimeNote}</p>}
           {venue && (
             <p className="ceremony-meta ceremony-location">
               <MapPin size={16} />

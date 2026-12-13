@@ -1,6 +1,108 @@
 import { test, expect } from '@playwright/test';
+import { readFile } from 'node:fs/promises';
 
-test('the real invitation shows four ordered days, twenty entries and confirmed timing notes', async ({
+for (const width of [320, 390, 768, 1440])
+  for (const language of ['gu', 'en'] as const) {
+    test(`${language}: updated ceremonies and calendars at ${width}px`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 844 });
+      await page.addInitScript((lang) => localStorage.setItem('kankotri-language', lang), language);
+      await page.goto('/');
+      await page
+        .getByRole('button', {
+          name: language === 'gu' ? 'આમંત્રણ ખોલો' : 'Open the invitation',
+          exact: true,
+        })
+        .last()
+        .click();
+      await expect(page.locator('.opening')).toHaveCount(0);
+      await expect(page.locator('.scratch-content')).toBeHidden();
+      const expected = [
+        [
+          'mandap-muhurat',
+          'મંડપ મુહૂર્ત',
+          'Mandap Muhurat',
+          'સવારે ૭:૦૦ થી ૯:૦૦ કલાકે',
+          '7:00 AM to 9:00 AM',
+        ],
+        ['mameru', 'મામેરું', 'Mameru', 'સવારે ૯:૦૦ કલાકે', '9:00 AM'],
+        ['hasta-melap', 'હસ્ત મેળાપ', 'Hasta Melap (Wedding Ceremony)', 'સાંજે ૭:૦૦ કલાકે', '7:00 PM'],
+        ['dinner-24', 'ભોજન', 'Dinner', 'સાંજે ૭:૦૦ કલાકે', '7:00 PM'],
+        [
+          'kanya-vidai',
+          'કન્યા વિદાય',
+          "Kanya Vidai (Bride's Farewell)",
+          'રાત્રે ૧૦:૦૦ કલાકે',
+          '10:00 PM',
+        ],
+      ];
+      for (const [id, guTitle, enTitle, guTime, enTime] of expected) {
+        const card = page.locator(`[data-event-id="${id}"]`);
+        await expect(card.locator('h3, h4')).toHaveText(language === 'gu' ? guTitle : enTitle);
+        await expect(card.locator('.ceremony-time, .schedule-detail-time')).toHaveText(
+          language === 'gu' ? guTime : enTime,
+        );
+      }
+      await expect(page.locator('#day-2-title')).toContainText(
+        language === 'gu' ? 'શુક્રવાર' : 'Friday',
+      );
+      await expect(page.locator('#day-4-title')).toContainText(
+        language === 'gu' ? 'રવિવાર' : 'Sunday',
+      );
+      expect(
+        await page
+          .locator('#day-4 [data-event-id]')
+          .evaluateAll((events) => events.map((event) => event.getAttribute('data-event-id'))),
+      ).toEqual(['lunch-24', 'baraat', 'wedding', 'hasta-melap', 'dinner-24', 'kanya-vidai']);
+      await expect(page.locator('[data-event-id="baraat"] .ceremony-time')).toContainText(
+        language === 'gu' ? '૪:૦૦' : '4:00 PM',
+      );
+      await expect(page.locator('[data-event-id="wedding"] .ceremony-time')).toContainText(
+        language === 'gu' ? '૪:૦૦' : '4:00 PM',
+      );
+      await expect(page.locator('.main-ceremony [data-event-id]')).toHaveAttribute(
+        'data-event-id',
+        'hasta-melap',
+      );
+      const venueProgramme = page.locator('.venue-card').last().locator('.venue-events');
+      await venueProgramme.locator('summary').click();
+      await expect(venueProgramme.locator('.venue-event-list > div')).toHaveCount(5);
+      for (const title of expected.slice(2).map((event) => event[language === 'gu' ? 1 : 2]))
+        await expect(venueProgramme.getByText(title, { exact: true })).toBeVisible();
+      await page
+        .getByRole('button', {
+          name: language === 'gu' ? 'સ્પર્શ કરીને જુઓ' : 'Tap to reveal',
+          exact: true,
+        })
+        .click();
+      await expect(page.locator('.scratch-content > p')).toContainText(
+        language === 'gu' ? '૨૪ જાન્યુઆરી' : '24 January',
+      );
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
+        true,
+      );
+      if (width === 390) {
+        for (const [id, stamp] of [
+          ['hasta-melap', '133000'],
+          ['dinner-24', '133000'],
+          ['kanya-vidai', '163000'],
+        ]) {
+          const pending = page.waitForEvent('download');
+          await page.locator(`[data-event-id="${id}"] button`).first().click();
+          const download = await pending;
+          expect(download.suggestedFilename()).toBe(`${id}.ics`);
+          const data = (await readFile((await download.path())!, 'utf8')).replace(/\r\n /g, '');
+          expect(data).toContain(`DTSTART:20270124T${stamp}Z`);
+          expect(data).not.toContain('DTEND:');
+        }
+        for (const id of ['mandap-muhurat', 'mameru', 'hasta-melap', 'dinner-24', 'kanya-vidai'])
+          await page
+            .locator(`[data-event-id="${id}"]`)
+            .screenshot({ path: `.qa/screenshots/updated-${id}-${language}.png` });
+      }
+    });
+  }
+
+test('the real invitation shows four ordered days, twenty-three entries and confirmed ceremony times', async ({
   page,
 }) => {
   await page.goto('/');
@@ -15,7 +117,7 @@ test('the real invitation shows four ordered days, twenty entries and confirmed 
     '4:00 PM onwards',
   );
   await expect(page.locator('.timeline-group')).toHaveCount(4);
-  await expect(page.locator('[data-event-id]')).toHaveCount(20);
+  await expect(page.locator('[data-event-id]')).toHaveCount(23);
   await expect(page.locator('#day-3 h3').first()).toHaveText('Saturday, 23 January 2027');
   await expect(page.locator('[data-event-id="sangeet"] .programme-time')).toContainText(
     'programme beginning at 1:00 PM',
@@ -25,9 +127,12 @@ test('the real invitation shows four ordered days, twenty entries and confirmed 
     '6:00 PM for Becharaji',
   );
   await expect(page.locator('[data-event-id="haldi"]')).toContainText('2:30 PM');
-  await expect(page.locator('[data-event-id="wedding"] .wedding-timing-note')).toContainText(
-    'muhurat is yet to be confirmed',
+  await expect(page.locator('.wedding-timing-note')).toHaveCount(0);
+  await expect(page.locator('.main-ceremony [data-event-id]')).toHaveAttribute(
+    'data-event-id',
+    'hasta-melap',
   );
+  await expect(page.locator('[data-event-id="hasta-melap"] .ceremony-time')).toHaveText('7:00 PM');
   for (const id of ['ganesh-sthapana', 'mandap-muhurat'])
     await expect(page.locator(`[data-event-id="${id}"] .ceremony-location`)).toHaveCount(0);
   await expect(page.locator('.venue-card')).toHaveCount(4);

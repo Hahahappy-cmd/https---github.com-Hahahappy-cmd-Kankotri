@@ -4,8 +4,6 @@ export const en = {
   chooseDay: 'Choose a celebration day',
   allTimesIST: 'All timings are in Indian Standard Time (IST).',
   invitationTime: 'Invitation & Baraat arrival',
-  weddingTimeNote:
-    'The invitation and Baraat arrival timing is shown above. The wedding ritual muhurat is yet to be confirmed.',
   celebrationDates: 'FOUR DAYS OF LOVE & CELEBRATION',
   programmeStart: 'Programme begins',
   destination: 'Destination',
@@ -44,7 +42,7 @@ export const en = {
   timelineTitle: 'Let the celebrations begin',
   timelineDescription:
     'From the first touch of henna to the seven sacred steps, every moment is sweeter with you.',
-  auspiciousMoment: 'THE WEDDING CELEBRATION',
+  auspiciousMoment: 'THE AUSPICIOUS WEDDING CEREMONY',
   dressCode: 'Dress code',
   directions: 'Get directions',
   maps: 'Open in Google Maps',

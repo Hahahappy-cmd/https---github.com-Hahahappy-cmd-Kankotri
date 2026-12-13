@@ -60,7 +60,7 @@ try {
   assert.equal(await page.locator('html').getAttribute('lang'), 'gu');
   assert.match(await page.locator('.hero .couple-names').innerText(), /જીલ/);
   assert.match(await page.locator('.hero .couple-names').innerText(), /ઋત્વિક/);
-  assert.equal(await page.locator('[data-event-id]').count(), 20);
+  assert.equal(await page.locator('[data-event-id]').count(), 23);
   assert.equal(await page.locator('.venue-card').count(), 4);
   assert.match(await page.locator('#day-3-title').innerText(), /શનિવાર/);
   assert.equal(
@@ -76,7 +76,14 @@ try {
   assert.equal(metadata.height, 630);
   assert.match(await (await page.request.get(`${url}images/monogram.svg`)).text(), /J&amp;H/);
   await mkdir('.qa/screenshots', { recursive: true });
-  for (const id of ['ganesh-sthapana', 'sangeet', 'haldi', 'wedding']) {
+  for (const id of [
+    'ganesh-sthapana',
+    'sangeet',
+    'haldi',
+    'wedding',
+    'hasta-melap',
+    'kanya-vidai',
+  ]) {
     await page
       .locator(`[data-event-id="${id}"]`)
       .screenshot({ path: `.qa/screenshots/production-${id}-mobile.png` });
