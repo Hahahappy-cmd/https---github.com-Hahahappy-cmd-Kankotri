@@ -224,10 +224,10 @@ export const weddingConfig: WeddingConfig = {
       kind: 'mehendi',
       theme: {
         ink: '#FFF7E6',
-        paper: '#24543D',
+        paper: '#556B2F',
         accent: '#DFC792',
-        edge: '#183D2D',
-        glow: '#356B50',
+        edge: '#4B5A2A',
+        glow: '#637236',
       },
     },
     {
